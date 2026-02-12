@@ -1,0 +1,89 @@
+.bubblesContainer {
+    position: fixed;
+    /* Fixed to cover the whole window */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    /* Behind foreground content but visible */
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatUp 15s ease-in-out infinite;
+    /* Slower, more dreamy float */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    pointer-events: auto;
+    /* Ensure clickable even if container is none */
+}
+
+.bubble:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+/* Transparent / Glassy Bubble */
+.transparent {
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    box-shadow:
+        inset 0 0 10px rgba(255, 255, 255, 0.15),
+        0 0 10px rgba(255, 255, 255, 0.05);
+    /* Softer shadow */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(1px);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0) scale(1);
+    }
+
+    33% {
+        transform: translateY(-30px) translateX(10px) scale(1.02);
+    }
+
+    66% {
+        transform: translateY(-10px) translateX(-10px) scale(0.98);
+    }
+
+    100% {
+        transform: translateY(0) translateX(0) scale(1);
+    }
+}
+
+@keyframes sparkle {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.burst {
+    animation: burstAnimation 0.5s ease-out forwards;
+}
+
+@keyframes burstAnimation {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
